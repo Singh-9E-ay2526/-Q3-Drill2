@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Circle Area Calculator</title>
+    <link rel="stylesheet" href="style.css">
+
+
+<!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+    <div class="container">
+        <h2>Circle Surface Area Calculator</h2>
+<img src="image.png" >
+        <div class="input-group">
+            <label for="radius">Enter Radius</label>
+            <input type="number" id="radius" placeholder="Enter radius">
+        </div>
+
+        <div class="button-group">
+            <button onclick="calculateArea()">Calculate</button>
+            <button onclick="clearResult()" class="clear">Refresh</button>
+        </div>
+
+        <div class="result-box">
+            <p id="result">Result will appear here</p>
+        </div>
+    </div>
+
+<script>
+    function calculateArea() {
+        let r = document.getElementById("radius").value;
+
+        if (r === "" || r <= 0) {
+            document.getElementById("result").innerHTML = "Enter a valid positive number.";
+            return;
+        }
+
+        let area = Math.PI * r * r;
+        document.getElementById("result").innerHTML =
+            "Surface Area: " + area.toFixed(2);
+    }
+
+    function clearResult() {
+        document.getElementById("radius").value = "";
+        document.getElementById("result").innerHTML = "Result will appear here";
+    }
+</script>
+
+</body>
+</html>
